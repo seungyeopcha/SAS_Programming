@@ -1,0 +1,98 @@
+                                                   The Jenner System              05:24 Saturday, December 5, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.NONSALES         Observations          6
+                          Member Type          DATA                   Variables             9
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 05:24:57    Deleted Observations  0
+                          Last Modified        12/05/2026 05:24:57    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                        Filename           ././nonsales.parquet
+                                        Release Created    1.5.135
+                                        Host Created       LINUX
+                                        Inode Number       14867375
+                                        Access Permission  rw-r--r--
+                                        File Size (bytes)  7361
+
+
+                                              Variables in Creation Order
+
+                                       #    Variable       Type    Len    Format
+
+                                       1    Employee_ID    Num       8
+                                       2    First          Char     12
+                                       3    Last           Char     16
+                                       4    Gender         Char      1
+                                       5    Salary         Num       8
+                                       6    Job_Title      Char     24
+                                       7    Country        Char      2
+                                       8    Birth_Date     Num       8    DATE9.
+                                       9    Hire_Date      Num       8    DATE9.
+
+                                                   The Jenner System              05:24 Saturday, December 5, 2026     2
+
+         Employee_                                                                                 Birth_
+  Obs        ID       First       Last       Gender    Salary    Job_Title           Country         Date    Hire_Date
+
+   1       120760     Rosette     Wu           F        29875    Security Guard        AU       09JUL1960    01JUL1980
+   2       120761     Jennifer    Harris       F        33280    Chief Executive       US       15DEC1951    01JAN1975
+   3       120762     Robert      Bonner       M        41245    Warehouse Worker      us       28MAR1971    01DEC1991
+   4       120763     Sandy       Kirby        F            .    Warehouse Worker      US       10NOV1961    01OCT1982
+   5       120764     Mark        Cameron      M        36100    Security Guard        AU       04FEB1980    01JAN2005
+   6       120765     Lilly       Chu          F        28850    Security Guard        US       17MAY1965    01AUG1985
+
+                                                   The Jenner System              05:24 Saturday, December 5, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.CUSTOMER_DIM     Observations          6
+                          Member Type          DATA                   Variables             5
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 05:24:57    Deleted Observations  0
+                          Last Modified        12/05/2026 05:24:57    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                      Filename           ././customer_dim.parquet
+                                      Release Created    1.5.135
+                                      Host Created       LINUX
+                                      Inode Number       14867376
+                                      Access Permission  rw-r--r--
+                                      File Size (bytes)  4417
+
+
+                                               Variables in Creation Order
+
+                                    #    Variable              Type    Len    Format
+
+                                    1    Customer_ID           Num       8
+                                    2    Customer_Country      Char      2
+                                    3    Customer_Gender       Char      1
+                                    4    Customer_BirthDate    Num       8    DATE9.
+                                    5    Customer_Age          Num       8
+
+                                                   The Jenner System              05:24 Saturday, December 5, 2026     4
+
+                                 Customer_    Customer_    Customer_    Customer_    Customer_
+                          Obs        ID        Country      Gender      BirthDate       Age
+
+                           1          4          US            M        30MAY1978        30
+                           2          5          US            F        24DEC1976        31
+                           3         10          DE            F        01JAN1940        68
+                           4         11          DE            M        15AUG1990        18
+                           5         12          AU            F        04MAR1985         .
+                           6         27          US            M        21FEB1950        58
+

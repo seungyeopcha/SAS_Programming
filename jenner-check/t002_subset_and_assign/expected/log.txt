@@ -1,0 +1,244 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+3          data orion.sales;
+4             length Employee_ID 8 First_Name $ 12 Last_Name $ 16 Gender $ 1 Salary 8 Job_Title $ 24 Country $ 2 Birth_Date Hire_Date 8;
+5             format Birth_Date Hire_Date date9.;
+6             input Employee_ID First_Name $ Last_Name $ Gender $ Salary Job_Title $ Country $ Birth_Date :date9. Hire_Date :date9.;
+7             Job_Title = translate(Job_Title,' ','_');
+8          datalines;
+17         ;
+18         run;
+NOTE: DATA ORION.SALES
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set ORION.SALES has 8 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         data orion.orders;
+20            input Order_ID Employee_ID Customer_ID Order_Date :date9. Delivery_Date :date9.;
+21            format Order_Date Delivery_Date date9.;
+22         datalines;
+28         ;
+29         run;
+NOTE: DATA ORION.ORDERS
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.ORDERS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+32
+33         /*==================[Chapter4 : Reading SAS data sets]==================*/
+34
+35         /*part1(p4-4)*/
+36
+37         data work.subset1 /*출력데이터*/;
+38         	set orion.sales ; /*입력데이터 (원래있던 원데이터)*/
+39         	where salary >= 30000 ; /*where 논리, 비교, 산술, 특별 연산자*/
+40         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 4 observations read from the data set ORION.SALES.
+      WHERE salary>=30000;
+NOTE: The data set WORK.SUBSET1 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         data work.subset1 /*출력데이터*/;
+43         	set orion.sales ; /*입력데이터 (원래있던 원데이터)*/
+44         	where country = 'AU'
+45         	and job_title contains 'Rep';
+46         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 4 observations read from the data set ORION.SALES.
+      WHERE (country='AU') and (job_title contains 'Rep');
+NOTE: The data set WORK.SUBSET1 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         data work.subset1 /*출력데이터*/;
+49         	set orion.sales ; /*입력데이터 (원래있던 원데이터)*/
+50         	where country = 'AU'
+51         	and salary >= 30000;
+52         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 4 observations read from the data set ORION.SALES.
+      WHERE (country='AU') and (salary>=30000);
+NOTE: The data set WORK.SUBSET1 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         /*
+55         # SAS변수
+56         				상수값(고정된값)
+57         문자 변수 : "value" or 'value' 단, 값에 대한 대소문자구분
+58         숫자 변수 : value : ex.1234, 1234.5 숫자 사이에 특수기호 사용 안함(1,234 X)
+59         	- 날짜변수 : 날짜 상수값
+60         						0 = "01jan1960"d  (o) , '1960-01-01'd (X)
+61         */
+62
+63         /*part2(p4-8)*/
+64         data work.subset1;
+65         	set orion.sales ;
+66         	where country='AU'
+67         	and Job_Title ? 'Rep' /*contains = ?*/
+68         	and Hire_Date < '01jan2000'd ; /*날짜*/
+69         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 3 observations read from the data set ORION.SALES.
+      WHERE (country='AU') and (Job_Title contains 'Rep') and (Hire_Date<'01JAN2000'D);
+NOTE: The data set WORK.SUBSET1 has 3 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         /*새 변수 만들기, 할당 문장*/
+72         data work.subset1;
+73         	set orion.sales ;
+74         	where country='AU'
+75         	and Job_Title ? 'Rep'
+76         	and Hire_Date < '01jan2000'd ;
+77         	Bonus = salary *0.1;                 /*변수명 = 표현식*/
+78         	gender = upcase(gender) ;         /*기존 변수 수정*/
+79         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 3 observations read from the data set ORION.SALES.
+      WHERE (country='AU') and (Job_Title contains 'Rep') and (Hire_Date<'01JAN2000'D);
+NOTE: The data set WORK.SUBSET1 has 3 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+80
+81         /*계산식 중 하나라도 missing value 면 missing value return*/
+82
+83
+84         /*part3*/
+85         /*Drop : 빼고 가져갈 변수들*//*Keep 가져갈 변수 문장*/
+86         data work.subset1;
+87         	set orion.sales ;
+88         	where country='AU'
+89         	and Job_Title ? 'Rep'
+90         	and Hire_Date < '01jan2000'd ;
+91         	Bonus = salary *0.1;                 /*변수명 = 표현식*/
+92         	gender = upcase(gender) ;         /*기존 변수 수정*/
+93         	drop first_name Last_Name Country ;    /*Drop : 빼고 가져갈 변수들*/
+94         run;
+NOTE: DATA WORK.SUBSET1
+
+
+NOTE: There were 3 observations read from the data set ORION.SALES.
+      WHERE (country='AU') and (Job_Title contains 'Rep') and (Hire_Date<'01JAN2000'D);
+NOTE: The data set WORK.SUBSET1 has 3 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         /*DATA Step Processing*/
+97         /*위에서 밑으로 실행*/
+98
+99         /*part4*/
+100        data work.auemps;
+101        	retain Employee_ID Salary bonus Hire_Date Birth_Date; /*변수 순서*/
+102        	set orion.sales ;
+103        	where country in ('AU','au');
+104        	Bonus = salary *0.1;
+105        	keep Employee_ID Salary bonus Hire_Date Birth_Date;
+106        run;
+NOTE: DATA WORK.AUEMPS
+
+
+NOTE: There were 7 observations read from the data set ORION.SALES.
+      WHERE country in ('AU', 'au');
+NOTE: The data set WORK.AUEMPS has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+107
+108        /*where 문장에 사용되는 변수는 반드시 입력데이터(set)에 존재 해야함*/
+109        data work.auemps;
+110        	retain Employee_ID Salary bonus Hire_Date Birth_Date; /*변수 순서*/
+111        	set orion.sales ;
+112        	where country in ('AU','au');
+113        	Bonus = salary *0.1;
+114        	if bonus >=3000; /*산술/비교/논리 (특수x)*/
+115        	keep Employee_ID Salary bonus Hire_Date Birth_Date;
+116        run;
+NOTE: DATA WORK.AUEMPS
+
+
+NOTE: There were 7 observations read from the data set ORION.SALES.
+      WHERE country in ('AU', 'au');
+NOTE: The data set WORK.AUEMPS has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+117
+118        /*part5*/
+119        /*label, format*/
+120
+121        /*label : 변수 설명*/
+122        data work.auemps;
+123        	retain Employee_ID Salary bonus Hire_Date Birth_Date; /*변수 순서*/
+124        	set orion.sales ;
+125        	where country in ('AU','au');
+126
+127        	Bonus = salary *0.1;
+128        	if bonus >=3000; /*산술/비교/논리 (특수x)*/
+129
+130        	keep Employee_ID Salary bonus Hire_Date Birth_Date;
+131        	label bonus='현재 급여의 10%'; /*라벨*/
+132        	format salary comma10. bonus comma10.1 hire_date Birth_Date yymmdd10.; /*포맷*/
+133        run;
+NOTE: DATA WORK.AUEMPS
+
+
+NOTE: There were 7 observations read from the data set ORION.SALES.
+      WHERE country in ('AU', 'au');
+NOTE: The data set WORK.AUEMPS has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+134
+135        /*라벨은 계속 유지*/
+136
+137
+138        /*===p4-37 연습문제 2번*/
+139        data work.delays;
+140        	set orion.orders;
+141         	where Delivery_Date > Order_Date +4
+142        	and Employee_ID = 99999999;
+143        	order_month = month(order_date);
+144        	if order_month = 8;
+145        	keep Employee_ID Customer_ID Order_Date Delivery_Date Order_month;
+146        	label Order_month ='주문 월';
+147        	format Order_Date Delivery_Date yymmdd10.;
+148        run;
+NOTE: DATA WORK.DELAYS
+
+
+NOTE: There were 3 observations read from the data set ORION.ORDERS.
+      WHERE (Delivery_Date>(Order_Date+4)) and (Employee_ID=99999999);
+NOTE: The data set WORK.DELAYS has 2 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

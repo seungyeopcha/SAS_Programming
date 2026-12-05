@@ -1,0 +1,198 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+3          data orion.nonsales;
+4             length Employee_ID 8 First $ 12 Last $ 16 Gender $ 1 Salary 8 Job_Title $ 24 Country $ 2 Birth_Date Hire_Date 8;
+5             format Birth_Date Hire_Date date9.;
+6             input Employee_ID First $ Last $ Gender $ Salary Job_Title $ Country $ Birth_Date :date9. Hire_Date :date9.;
+7             Job_Title = translate(Job_Title,' ','_');
+8          datalines;
+15         ;
+16         run;
+NOTE: DATA ORION.NONSALES
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.NONSALES has 6 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17         data orion.customer_dim;
+18            length Customer_ID 8 Customer_Country $ 2 Customer_Gender $ 1 Customer_BirthDate 8 Customer_Age 8;
+19            format Customer_BirthDate date9.;
+20            input Customer_ID Customer_Country $ Customer_Gender $ Customer_BirthDate :date9. Customer_Age;
+21         datalines;
+28         ;
+29         run;
+NOTE: DATA ORION.CUSTOMER_DIM
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.CUSTOMER_DIM has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+32
+33         /*==================[Chapter5]==================*/
+34         proc contents data=orion.nonsales varnum;
+35         run;
+NOTE: PROC CONTENTS data=ORION.NONSALES
+
+36         proc print data=orion.nonsales (obs=10) ;
+37         run;
+NOTE: PROC PRINT data=ORION.NONSALES
+
+
+NOTE: There were 6 observations read from the data set ORION.NONSALES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+38
+39         data work.comp;
+40         	set orion.nonsales ; /*변수 9개*/
+41         	bonus = 500 ;
+42         	comp = salary + bonus ; /*문장 순서 중요!*/
+43         	bmonth = month(hire_date) ;
+44
+45         	drop first last  ;
+46         run;
+NOTE: DATA WORK.COMP
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 42:16
+
+NOTE: There were 6 observations read from the data set ORION.NONSALES.
+NOTE: The data set WORK.COMP has 6 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         /*함수*/
+49         /*missing value 무시
+50         	sum(1,2,3) = 6
+51         	sum(1,2,.) = 3
+52         	mean(1,2,3) = 2
+53         	mean(1,2,.) = 1.5 */
+54
+55         data work.comp;
+56         	set orion.nonsales ; /*변수 9개*/
+57         	bonus = 500 ;
+58         	comp = sum(salary, bonus) ; /*missing value 무시*/
+59         	bmonth = month(hire_date) ;
+60         	drop first last  ;
+61         run;
+NOTE: DATA WORK.COMP
+
+
+NOTE: There were 6 observations read from the data set ORION.NONSALES.
+NOTE: The data set WORK.COMP has 6 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+62
+63         /*나이 구하기+보너스 데이*/
+64         data work.comp;
+65         	set orion.nonsales ; /*변수 9개*/
+66         	bonus = 500 ;
+67         	comp = sum(salary, bonus) ; /*missing value 무시*/
+68         	bmonth = month(hire_date) ;
+69         	pay_day = mdy(bmonth,15,year(today())) ;
+70         	/*
+71         	mdy
+72         	0 = '01jan1960'd = mdy(1,1,1996)
+73         	*/
+74         	age = ceil((today()-birth_date ) / 365.25) ; /*ceil = 올림*/
+75         	age2 = (year(today())-year(birth_date)) ;
+76         	format pay_day yymmdd10. ;
+77         	drop first last  ;
+78         run;
+NOTE: DATA WORK.COMP
+
+
+NOTE: There were 6 observations read from the data set ORION.NONSALES.
+NOTE: The data set WORK.COMP has 6 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+79
+80         /*나라별 보너스*/
+81         /*컴파일 -> PDV(이름/타입/길이) -> E(값)*/
+82         /*do 문장 end : 문장 실행*/
+83         /*문자변수 만들땐 크기에 대한 정의 필요 !! 중요! */
+84         data work.comp2 ;
+85         	set orion.nonsales;
+86         	/*if 조건 then 실행 문장*/
+87         	length check $ 7 ; /*변수 크기 설정*/
+88         	if upcase(country) ='AU' /*upcase :대문자 치환*/ then do ;
+89         		bonus =100 ;
+90         		check = 'Type I';
+91         	end;
+92         	else if country in ('us', 'US') then do ;
+93          		bonus = 200 ;
+94         		check = 'Type II' ;
+95         	end;
+96         	else bonus = 50;
+97         	comp = sum(salary,bonus) ;
+98
+99         	keep Employee_ID Country Salary bonus comp check;
+100        run ;
+NOTE: DATA WORK.COMP2
+
+
+NOTE: There were 6 observations read from the data set ORION.NONSALES.
+NOTE: The data set WORK.COMP2 has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        /*연습문제 P5-35. 3번*/
+103        proc contents data=orion.customer_dim varnum;
+104        run;
+NOTE: PROC CONTENTS data=ORION.CUSTOMER_DIM
+
+105        proc print data=orion.customer_dim (obs=10);
+106        run;
+NOTE: PROC PRINT data=ORION.CUSTOMER_DIM
+
+
+NOTE: There were 6 observations read from the data set ORION.CUSTOMER_DIM.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+107
+108        data work.season;
+109        	set orion.customer_dim ;
+110
+111        	c_qtr = qtr(customer_birthdate) ;
+112
+113        	length promo promo2 $ 10 ; /*변수 길이*/
+114
+115        	if c_qtr = 1 then promo='Winter' ;
+116        	else if c_qtr = 2 then promo='Spring' ;
+117        	else if c_qtr = 3 then promo='Summer';
+118        	else if c_qtr =4 then promo ='Fall';
+119
+120        	if customer_age >= 65 then promo2 ='Senior';
+121        	else if 18 <= customer_age <=25 then promo2 = 'Ya' ;
+122
+123        	keep Customer_ID Customer_BirthDate Customer_Age promo promo2;
+124        	format Customer_BirthDate yymmdd10. ;
+125        run ;
+NOTE: DATA WORK.SEASON
+
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 121:29
+
+NOTE: There were 6 observations read from the data set ORION.CUSTOMER_DIM.
+NOTE: The data set WORK.SEASON has 6 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126        /*조건 정확하게 끝까지 주기 missing value 고려*/

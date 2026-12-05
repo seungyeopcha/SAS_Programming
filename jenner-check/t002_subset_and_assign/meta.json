@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_subset_and_assign",
+  "source_file": "221102.sas",
+  "source_blob_sha": "cbd0ef6923670822fd4dc434c5d3120ebb0e3b84",
+  "source_commit": "c6cb2354610b7b731ec66773fd8002951d5f8a53",
+  "notes": "Chapter section of 221102.sas run against a small inline sample of the orion tables it reads; the libname path is pointed at the bundle directory, the code is otherwise unchanged."
+}

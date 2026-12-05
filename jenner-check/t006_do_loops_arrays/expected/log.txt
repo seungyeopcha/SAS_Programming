@@ -1,0 +1,185 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+3          data orion.growth;
+4             length Department $ 14 Total_Employees 8 Increase 8;
+5             input Department $ Total_Employees Increase;
+6          datalines;
+13         ;
+14         run;
+NOTE: DATA ORION.GROWTH
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.GROWTH has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15         data orion.employee_donations;
+16            input Employee_ID Qtr1 Qtr2 Qtr3 Qtr4;
+17         datalines;
+23         ;
+24         run;
+NOTE: DATA ORION.EMPLOYEE_DONATIONS
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.EMPLOYEE_DONATIONS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+27
+28         /*==================[Chapter9]==================*/
+29         /*반복문장*/
+30         data compound;
+31         	amount = 50000 ;
+32         	rate = 0.045 ;
+33         	yearly = amount * rate ;
+34         	quarterly+((quarterly+amount)*rate/4);
+35         	quarterly+((quarterly+amount)*rate/4);
+36         	quarterly+((quarterly+amount)*rate/4);
+37         	quarterly+((quarterly+amount)*rate/4);
+38         run;
+NOTE: DATA WORK.COMPOUND
+
+
+NOTE: The data set WORK.COMPOUND has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39         proc print data=compound noobs;
+40         run;
+NOTE: PROC PRINT data=WORK.COMPOUND
+
+
+NOTE: There were 1 observations read from the data set WORK.COMPOUND.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         /*DO Loop 작업*/
+43
+44
+45         /*문제 6년 반복 do loop 사용*/
+46         data forecast;
+47            set orion.growth;/*6obs*/
+48            do Year=1 to 6;
+49            	Total_Employees=ceil(Total_Employees*(1+Increase));
+50            	output;
+51         	end;
+52         run;
+NOTE: DATA WORK.FORECAST
+
+
+NOTE: There were 6 observations read from the data set ORION.GROWTH.
+NOTE: The data set WORK.FORECAST has 36 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         /*조건이 참인 동안 반복 do while*/
+55         /*300명 이상 일 때까지 반복*/
+56         data forecast;
+57            set orion.growth;/*6obs*/
+58            year =0 ;
+59            output ;
+60
+61            do while(total_employees < 300);
+62            		year +1 ;
+63            		Total_Employees=ceil(Total_Employees*(1+Increase));
+64            		output;
+65         	end;
+66         run;
+NOTE: DATA WORK.FORECAST
+
+
+NOTE: There were 6 observations read from the data set ORION.GROWTH.
+NOTE: The data set WORK.FORECAST has 102 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+67
+68         /*do until 참일때 까지 돌려라*/ /*적어도 한번은 루프를 실행하고 평가함*/
+69         data forecast;
+70            set orion.growth;/*6obs*/
+71            year =0 ;
+72            output ;
+73
+74            do until(total_employees >= 300);
+75            		year +1 ;
+76            		Total_Employees=ceil(Total_Employees*(1+Increase));
+77            		output;
+78         	end;
+79         run;
+NOTE: DATA WORK.FORECAST
+
+
+NOTE: There were 6 observations read from the data set ORION.GROWTH.
+NOTE: The data set WORK.FORECAST has 102 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+80
+81         /*구구단*/
+82         data test;
+83         	do i =1 to 9;
+84         		do j= 1 to 9;
+85         		 value = i*j ;
+86         		output ;
+87         		end;
+88         	end;
+89         run;
+NOTE: DATA WORK.TEST
+
+
+NOTE: The data set WORK.TEST has 81 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         /*array processing*/
+92         data donations(drop= i) ;
+93         	set orion.employee_donations(keep=employee_id qtr1 qtr2 qtr3 qtr4);
+94
+95         	array contrib[4] qtr1 qtr2 qtr3 qtr4 ;/*4개의 변수  하나의 array*/
+96         	do i = 1 to 4;
+97         		contrib[i] = contrib[i] *1.25;
+98         	end;
+99         run;
+NOTE: DATA WORK.DONATIONS
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2 at 97:27
+
+NOTE: There were 5 observations read from the data set ORION.EMPLOYEE_DONATIONS.
+NOTE: The data set WORK.DONATIONS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+100        /*array sas 변수들에 대한 임시 그룹*/
+101        /*같은 속성을 같는 변수들을 하나의 array로*/
+102
+103
+104
+105        /*모든 숫자변수의 미싱값을 0으로 표시*/
+106        data donations(drop= i) ;
+107        	set orion.employee_donations(keep=employee_id qtr1-qtr4);
+108
+109        	array contrib[*] _numeric_ ;/*4개의 변수  하나의 array*/
+110        	do i = 1 to dim(contrib);
+111        		if contrib{i} =. then contrib{i} =0 ;
+112        	end;
+113        run;
+NOTE: DATA WORK.DONATIONS
+
+
+NOTE: There were 5 observations read from the data set ORION.EMPLOYEE_DONATIONS.
+NOTE: The data set WORK.DONATIONS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

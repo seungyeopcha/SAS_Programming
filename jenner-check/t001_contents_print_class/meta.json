@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_contents_print_class",
+  "source_file": "221102.sas",
+  "source_blob_sha": "cbd0ef6923670822fd4dc434c5d3120ebb0e3b84",
+  "source_commit": "c6cb2354610b7b731ec66773fd8002951d5f8a53",
+  "notes": "PROC CONTENTS and PROC PRINT on sashelp.class, the opening of 221102.sas, unmodified."
+}

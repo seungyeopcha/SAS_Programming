@@ -1,0 +1,89 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+3          data orion.employee_donations;
+4             input Employee_ID Qtr1 Qtr2 Qtr3 Qtr4;
+5          datalines;
+11         ;
+12         run;
+NOTE: DATA ORION.EMPLOYEE_DONATIONS
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.EMPLOYEE_DONATIONS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13         data orion.nonsales;
+14            length Employee_ID 8 First $ 12 Last $ 16 Gender $ 1 Salary 8 Job_Title $ 24 Country $ 2 Birth_Date Hire_Date 8;
+15            format Birth_Date Hire_Date date9.;
+16            input Employee_ID First $ Last $ Gender $ Salary Job_Title $ Country $ Birth_Date :date9. Hire_Date :date9.;
+17            Job_Title = translate(Job_Title,' ','_');
+18         datalines;
+25         ;
+26         run;
+NOTE: DATA ORION.NONSALES
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.NONSALES has 6 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         libname orion v9 ".";
+NOTE: Library ORION assigned path=..
+29
+30         /*==================[Chapter10]==================*/
+31         /*전치*/
+32         proc transpose data=orion.employee_donations
+33         						out=work.trans1 (rename=(_name_=period col1=value)) ;
+34         		var qtr1-qtr4 ;
+35         		by Employee_ID ; /*전치 기준 변수*/
+36         run;
+NOTE: PROC TRANSPOSE data=ORION.EMPLOYEE_DONATIONS
+
+NOTE: The data set WORK.TRANS1 has 20 observations and 3 variables.
+37
+38         proc transpose data=work.trans1 out=work.trans2 ;
+39         	var value ;
+40         	by Employee_ID;
+41         	id period ;
+42         run;
+NOTE: PROC TRANSPOSE data=WORK.TRANS1
+
+NOTE: The data set WORK.TRANS2 has 5 observations and 6 variables.
+43
+44         /*빈도 freq*/
+45         proc freq data=orion.nonsales;
+46         	tables Country gender ;
+47         	tables country * gender / /*옵션*/ out= work.country_gender ; /*Y*X*/
+48         run ;
+NOTE: PROC FREQ
+NOTE: Output dataset WORK.COUNTRY_GENDER has 4 observations and 4 variables.
+NOTE: PROC FREQ statement used.
+49
+50         proc freq data=orion.nonsales /*유용 옵션*/order=freq nlevels;
+51         	table job_title;
+52         run ;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+53
+54         /* 요약통계량 : means */
+55         proc means data=orion.nonsales /*옵션*/ n nmiss sum mean  ;
+56         	var salary ; /*분석변수*/
+57         	class Country gender ; /*분류변수 : ~ 별로*/
+58         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+59
+60         /*means 데이터 내보내기*//*sql group by 보다 빠름*/
+61         proc means data=orion.nonsales noprint nway;
+62          var salary;
+63          class country gender ;
+64          output out=work.nonsales_summary n=salary_n sum= salary_sum mean = salary_mean ;
+65         run ;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.NONSALES_SUMMARY has 4 observations and 7 variables.
+NOTE: PROC MEANS statement used.
