@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-05T05:25:27.322654Z",
+  "_captured_run_id": "r_9cc1d4b2965d4c81b49128fc434efdee",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC CONTENTS data=SASHELP.CLASS",
+    "NOTE: PROC PRINT data=SASHELP.CLASS",
+    "NOTE: PROC PRINT elapsed:"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

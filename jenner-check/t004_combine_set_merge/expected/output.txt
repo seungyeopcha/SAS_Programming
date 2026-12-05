@@ -1,0 +1,106 @@
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.ALLEMP_1980       Observations          12
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 05:25:03    Deleted Observations  0
+                          Last Modified        12/05/2026 05:25:03    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                              Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ca92ff39ef2c4eb28ee3a457d76f32d0/work/cca0c377-150c-432b-bc1f-e202d8073e6e/allemp_1980.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867386
+Access Permission  rw-r--r--
+File Size (bytes)  5080
+
+
+                                               Variables in Creation Order
+
+                                      #    Variable       Type    Len    Format
+
+                                      1    Employee_ID    Num       8
+                                      2    First_Name     Char     12
+                                      3    Last_Name      Char     16
+                                      4    Salary         Num       8
+                                      5    Hire_Date      Num       8    YYMMDD10.
+                                      6    bonus          Num       8
+
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     2
+
+                            Employee_    First_
+                     Obs        ID       Name         Last_Name     Salary     Hire_Date     bonus
+
+                       1      120101     Patrick      Lu            163040    2003-07-01    16304.0
+                       2      120102     Tom          Zhou          108255    1993-06-01    10825.5
+                       3      120104     Irenie       Elvish         26600    1995-01-01     2660.0
+                       4      120105     Christina    Ngan           27475    1999-05-01     2747.5
+                       5      120106     Kimiko       Tominaga       26190    2006-02-01     2619.0
+                       6      120107     Lucian       Daymond        26480    1998-06-01     2648.0
+                       7      120108     Fong         Hofmeister     32040    1999-09-01     3204.0
+                       8      120760     Rosette      Wu             29875    1980-07-01     2987.5
+                       9      120762     Robert       Bonner         41245    1991-12-01     4124.5
+                      10      120763     Sandy        Kirby              .    1982-10-01         .
+
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.ORDER_CUST        Observations          11
+                          Member Type          DATA                   Variables             7
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 05:25:03    Deleted Observations  0
+                          Last Modified        12/05/2026 05:25:03    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                              Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ca92ff39ef2c4eb28ee3a457d76f32d0/work/cca0c377-150c-432b-bc1f-e202d8073e6e/order_cust.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867392
+Access Permission  rw-r--r--
+File Size (bytes)  5527
+
+
+                                               Variables in Creation Order
+
+                                    #    Variable              Type    Len    Format
+
+                                    1    Customer_ID           Num       8
+                                    2    Product_ID            Num       8
+                                    3    Order_Date            Num       8    DATE9.
+                                    4    Total_Retail_Price    Num       8
+                                    5    Customer_Country      Char      2
+                                    6    Customer_Gender       Char      1
+                                    7    tax                   Num       8
+
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     4
+
+                                                                Total_
+                     Customer_                       Order_    Retail_    Customer_    Customer_
+              Obs        ID        Product_ID          Date     Price      Country      Gender        tax
+
+                1         4       220100100022    12JAN2007      66.50       US            M        19.950
+                2         4       220100100035    05MAR2007      45.00       US            M        13.500
+                3         5       220100100058    17APR2007     120.10       US            F        36.030
+                4        10       220100100124    02MAY2007      33.90       DE            F         3.390
+                5        10       220100100125    11JUN2007      79.99       DE            F         7.999
+                6        10       220100100199    30JUL2007      15.00       DE            F         1.500
+                7        11                  .            .        .         DE            M          .
+                8        12                  .            .        .         AU            F          .
+                9        27                  .            .        .         US            M          .
+               10        90       220100100200    21AUG2007     250.00                              25.000
+

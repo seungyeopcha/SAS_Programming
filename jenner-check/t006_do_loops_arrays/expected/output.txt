@@ -1,0 +1,6 @@
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     1
+
+                                         amount     rate    yearly    quarterly
+
+                                          50000    0.045     2250      2288.25
+

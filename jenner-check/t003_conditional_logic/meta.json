@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_conditional_logic",
+  "source_file": "221103.sas",
+  "source_blob_sha": "a8ff9c02d23cfce5763b10edd42d5ecafc6fb977",
+  "source_commit": "c6cb2354610b7b731ec66773fd8002951d5f8a53",
+  "notes": "Chapter section of 221103.sas run against a small inline sample of the orion tables it reads; the libname path is pointed at the bundle directory, the code is otherwise unchanged."
+}

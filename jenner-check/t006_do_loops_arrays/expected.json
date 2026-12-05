@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-05T05:25:27.331294Z",
+  "_captured_run_id": "r_d1410cda87d845c8842274928e0a26ed",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ORION.GROWTH has 6 observations and 3 variables.",
+    "NOTE: The data set WORK.FORECAST has 36 observations and 4 variables.",
+    "NOTE: The data set WORK.DONATIONS has 5 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

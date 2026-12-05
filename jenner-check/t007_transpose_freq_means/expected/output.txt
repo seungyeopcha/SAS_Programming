@@ -1,0 +1,79 @@
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              Country    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              AU                2       33.33             2        33.33
+                              US                3       50.00             5        83.33
+                              us                1       16.67             6       100.00
+
+                                                                 Cumulative    Cumulative
+                              Gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              F                4       66.67             4        66.67
+                              M                2       33.33             6       100.00
+
+                                               Table of Country by Gender
+
+                                          Country     Gender
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |F       |M       |  Total
+                                          ---------+--------+--------+
+                                          AU       |      1 |      1 |      2
+                                                   |  16.67 |  16.67 |  33.33
+                                                   |  50.00 |  50.00 |
+                                                   |  25.00 |  50.00 |
+                                          ---------+--------+--------+
+                                          US       |      3 |      0 |      3
+                                                   |  50.00 |   0.00 |  50.00
+                                                   | 100.00 |   0.00 |
+                                                   |  75.00 |   0.00 |
+                                          ---------+--------+--------+
+                                          us       |      0 |      1 |      1
+                                                   |   0.00 |  16.67 |  16.67
+                                                   |   0.00 | 100.00 |
+                                                   |   0.00 |  50.00 |
+                                          ---------+--------+--------+
+                                          Total           4        2        6
+                                                      66.67    33.33   100.00
+
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     2
+
+                                                   The FREQ Procedure
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+Job_Title                     3
+
+
+                                                                      Cumulative    Cumulative
+                         Job_Title           Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         Security Guard             3       50.00             3        50.00
+                         Warehouse Worker           2       33.33             5        83.33
+                         Chief Executive            1       16.67             6       100.00
+                                                   The Jenner System              05:25 Saturday, December 5, 2026     3
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : Salary
+
+                                              N
+                       Country    Gender    Obs    N    N Miss              Sum             Mean
+                       -------------------------------------------------------------------------
+                       AU         F           1    1         0    29875.0000000    29875.0000000
+
+                                  M           1    1         0    36100.0000000    36100.0000000
+
+                       US         F           3    2         1    62130.0000000    31065.0000000
+
+                       us         M           1    1         0    41245.0000000    41245.0000000
+                       -------------------------------------------------------------------------
+

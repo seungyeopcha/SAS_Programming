@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-05T05:25:27.332863Z",
+  "_captured_run_id": "r_3b6b994645df40c7b432d37bc2845321",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ORION.EMPLOYEE_DONATIONS has 5 observations and 5 variables.",
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
